@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virgule Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,200;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --linen:  #EDEAE4;
+  --cream:  #F4F1EC;
+  --terra:  #BF4E1E;
+  --black:  #161412;
+  --soft:   #9B9590;
+  --line:   rgba(22,20,18,.09);
+  --syne:   'Syne', sans-serif;
+  --body:   'DM Sans', sans-serif;
+  --mono:   'DM Mono', monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+.cur {
+  position: fixed; width: 7px; height: 7px;
+  background: var(--terra); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .3s ease, height .3s ease, opacity .3s ease;
+  mix-blend-mode: multiply;
+}
+.cur.big { width: 44px; height: 44px; opacity: .18; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 400;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+
+  padding: 30px 52px;
+  mix-blend-mode: multiply;
+}
+
+.logo {
+  font-family: var(--syne);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.logo sup {
+  color: var(--terra);
+  font-size: 9px;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.nav-links {
+  display: flex;
+  justify-self: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--black);
+}
+
+/* ── LANGUAGE ── */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lang button {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 9px;
+  color: var(--soft);
+  transition: color .2s, opacity .2s;
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.lang button.on {
+  color: var(--terra);
+  outline: 1px solid var(--terra);
+  outline-offset: -1px;
+  opacity: 1;
+}
+
+/* ── REVEAL SYSTEM ── */
+.r {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+}
+.r.in { opacity: 1; transform: none; }
+.r.d1 { transition-delay: .1s; }
+.r.d2 { transition-delay: .2s; }
+.r.d3 { transition-delay: .3s; }
+.r.d4 { transition-delay: .4s; }
+
+/* ── LANG SYSTEM ── */
+.fr { display: none; }
+body.fr .en { display: none; }
+body.fr .fr { display: inline; }
+body.fr .fr-b { display: block; }
+body.fr .en-b { display: none; }
+.fr-b { display: none; }
+
+/* ══════════════════════
+   HERO
+══════════════════════ */
+.hero-h {
+  font-family: var(--syne);
+  font-weight: 600; /* ↓ less heavy overall */
+  font-size: clamp(56px, 9vw, 136px);
+  line-height: .95;
+  letter-spacing: -.025em;
+  color: var(--black);
+}
+
+/* softer intro */
+.hero-h .light {
+  font-weight: 400;
+}
+
+/* main focus */
+.hero-h .accent {
+  color: var(--terra);
+  font-weight: 600;
+}
+
+/* secondary phrase */
+.hero-h .fade {
+  font-weight: 400;
+}
+
+/* ══════════════════════
+   WORK
+══════════════════════ */
+#work {
+  padding: 112px 52px;
+  border-top: 1px solid var(--line);
+}
+
+.sec-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 56px;
+}
+.sec-title {
+  font-family: var(--syne); font-weight: 600;
+  font-size: clamp(36px, 5.5vw, 80px);
+  line-height: .95; letter-spacing: -.025em;
+}
+.sec-title .accent { color: var(--terra); }
+.sec-n {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--soft);
+}
+
+/* WORK GRID — asymmetric but clean */
+.wg {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 3px;
+}
+
+.wi {
+  overflow: hidden; cursor: none; background: var(--linen);
+  position: relative;
+}
+.wi:nth-child(1) { grid-column: 1 / 8; }
+.wi:nth-child(2) { grid-column: 8 / 13; margin-top: 72px; }
+.wi:nth-child(3) { grid-column: 1 / 5; margin-top: -48px; }
+.wi:nth-child(4) { grid-column: 5 / 13; }
+
+.wi-vis {
+  overflow: hidden;
+  transition: transform .7s cubic-bezier(.16,1,.3,1);
+}
+.wi:nth-child(1) .wi-vis { aspect-ratio: 16/9; }
+.wi:nth-child(2) .wi-vis { aspect-ratio: 3/4; }
+.wi:nth-child(3) .wi-vis { aspect-ratio: 1/1; }
+.wi:nth-child(4) .wi-vis { aspect-ratio: 16/9; }
+
+.wi:hover .wi-vis { transform: scale(1.03); }
+
+.wi-info {
+  padding: 16px 20px;
+  background: var(--cream);
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--line);
+}
+.wi-name {
+  font-family: var(--syne); font-weight: 700; font-size: 15px;
+  letter-spacing: -.01em; transition: color .2s;
+}
+.wi:hover .wi-name { color: var(--terra); }
+.wi-cat {
+  font-family: var(--mono); font-size: 8px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--soft); margin-top: 3px;
+}
+.wi-arr {
+  font-family: var(--syne); font-size: 14px; font-weight: 700;
+  color: var(--terra); opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity .25s, transform .25s;
+}
+.wi:hover .wi-arr { opacity: 1; transform: none; }
+
+/* ══════════════════════
+   SERVICES
+══════════════════════ */
+#services {
+  padding: 112px 52px;
+  border-top: 1px solid var(--line);
+}
+
+.svc-layout {
+  display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start;
+  margin-top: 64px;
+}
+.svc-left { position: sticky; top: 112px; }
+
+.svc-lead {
+  font-family: var(--syne); font-weight: 500;
+  font-size: clamp(22px, 2.8vw, 38px);
+  line-height: 1.25; letter-spacing: -.015em; color: var(--black);
+  margin-bottom: 28px;
+}
+.svc-lead .accent { color: var(--terra); }
+
+.svc-sub {
+  font-family: var(--body); font-size: 13px; font-weight: 300;
+  line-height: 1.8; color: var(--soft); max-width: 320px;
+}
+
+.svc-list { list-style: none; }
+
+.si {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 40px 1fr; gap: 20px;
+  transition: padding-left .25s;
+}
+.si:hover { padding-left: 6px; }
+.si-n {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .15em;
+  color: var(--terra); padding-top: 4px;
+}
+.si-name {
+  font-family: var(--syne); font-weight: 700;
+  font-size: clamp(18px, 2vw, 26px); letter-spacing: -.015em;
+  margin-bottom: 10px; transition: color .2s;
+}
+.si:hover .si-name { color: var(--terra); }
+.si-desc {
+  font-family: var(--body); font-size: 13px; font-weight: 300;
+  line-height: 1.8; color: var(--soft);
+}
+
+/* ══════════════════════
+   CONTACT
+══════════════════════ */
+#contact {
+  padding: 112px 52px 80px;
+  border-top: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 80vh;
+}
+
+.contact-h {
+  font-family: var(--syne); font-weight: 600;
+  font-size: clamp(52px, 9vw, 128px);
+  line-height: .92; letter-spacing: -.03em;
+  margin-bottom: 64px;
+}
+.contact-h .accent { color: var(--terra); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  border-top: 1px solid var(--line); padding-top: 40px;
+}
+
+.contact-lead {
+  font-family: var(--body); font-size: 14px; font-weight: 300;
+  line-height: 1.8; color: var(--soft); max-width: 380px;
+}
+
+.contact-rows { display: flex; flex-direction: column; }
+
+.c-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.c-row:first-child { border-top: 1px solid var(--line); }
+.c-row label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--soft);
+}
+.c-row a, .c-row span {
+  font-family: var(--body); font-size: 13px; font-weight: 300;
+  color: var(--black); text-decoration: none; transition: color .2s;
+}
+.c-row a:hover { color: var(--terra); }
+
+/* big closing word */
+.contact-close {
+  margin: 80px -52px 0;
+  font-family: var(--syne); font-weight: 800;
+  font-size: clamp(80px, 17vw, 240px);
+  line-height: .85; letter-spacing: -.04em;
+  color: rgba(22,20,18,.05);
+  white-space: nowrap; overflow: hidden;
+  user-select: none; pointer-events: none;
+}
+
+/* ── FOOTER ── */
+footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 52px;
+  border-top: 1px solid var(--line);
+  position: relative; z-index: 1;
+}
+footer p {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--soft);
+}
+.f-avail { display: flex; align-items: center; gap: 8px; }
+.f-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--terra);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+/* ── MOBILE ── */
+@media (max-width: 860px) {
+  nav, #home, #work, #services, #contact, footer { padding-left: 24px; padding-right: 24px; }
+  .lang { right: 24px; }
+  .hero-box, .hero-float { display: none; }
+  .hero-strip { grid-template-columns: 1fr; gap: 24px; }
+  .hero-strip-left { border-right: none; padding-right: 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .hero-strip-right { padding-left: 0; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .wg { grid-template-columns: 1fr; }
+  .wi:nth-child(n) { grid-column: 1/-1; margin: 0; }
+  .svc-layout { grid-template-columns: 1fr; }
+  .svc-left { position: static; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-close { margin: 60px -24px 0; }
+}
+
+/* ───────── HOME  ───────── */
+/* CTA */
+.hero-cta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--terra);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity .2s;
+}
+
+.hero-cta:hover {
+  opacity: 0.6;
+}
+#home {
+  min-height: 100vh;
+  padding: 0 52px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+/* layout */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 120px;
+  padding-bottom: 56px;
+  gap: 64px;
+}
+
+/* tag */
+.hero-tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.hero-tag-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--terra);
+}
+
+/* H1 */
+.hero-h {
+  font-family: var(--syne);
+  font-weight: 600;
+  font-size: clamp(56px, 9vw, 136px);
+  line-height: .95;
+  letter-spacing: -.025em;
+}
+
+.hero-h span span {
+  margin-right: 0.25em;
+}
+
+.hero-h .light {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.hero-h .accent {
+  color: var(--terra);
+}
+
+.hero-h .fade {
+  opacity: 0.4;
+  font-weight: 400;
+}
+
+/* strip */
+.hero-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.hero-strip-left {
+  padding-right: 48px;
+  border-right: 1px solid var(--line);
+}
+
+.hero-strip-right {
+  padding-left: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="logo">Virgule<sup>,</sup></a>
+
+  <ul class="nav-links">
+    <li>
+      <a href="#work">
+        <span class="en">Work</span>
+        <span class="fr">Projets</span>
+      </a>
+    </li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="lang">
+  <button id="en-btn" class="on" onclick="setLang('en')">EN</button>
+  <button id="fr-btn" onclick="setLang('fr')">FR</button>
+</div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<section id="home">
+
+  <div class="hero-inner">
+    
+    <p class="hero-tag r">
+      <span class="hero-tag-dot"></span>
+      <span class="en">Brand Identity Studio</span>
+      <span class="fr">Studio d'identité visuelle</span>
+    </p>
+
+    <h1 class="hero-h r d1">
+      <span class="en">
+        <span class="light">We build</span>
+        <span class="accent">identities</span>
+        <span class="fade">that last.</span>
+      </span>
+
+      <span class="fr">
+        <span class="light">On construit</span>
+        <span class="accent">des identités</span>
+        <span class="fade">durables.</span>
+      </span>
+    </h1>
+
+    <div class="hero-strip r d2">
+      <div class="hero-strip-left">
+        <p class="strip-label">
+          <span class="en">Studio</span>
+          <span class="fr">Studio</span>
+        </p>
+        <p class="strip-val">
+          <span class="en">
+            We work with startups, small businesses, and companies ready to show up the way they deserve to. We don't just deliver files — we build identities.
+          </span>
+          <span class="fr">
+            On travaille avec des startups, PME et entreprises prêtes à se montrer comme elles le méritent. On ne livre pas seulement des fichiers — on construit des identités.
+          </span>
+        </p>
+      </div>
+
+      <div class="hero-strip-right">
+        <div>
+          <p class="strip-label">
+            <span class="en">Status</span>
+            <span class="fr">Statut</span>
+          </p>
+          <p class="strip-val">
+            <span class="en">Available for projects</span>
+            <span class="fr">Disponible</span>
+          </p>
+        </div>
+
+        <a href="#contact" class="hero-cta">
+          <span class="en">Start a project</span>
+          <span class="fr">Démarrer un projet</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ WORK ══ -->
+<section id="work">
+  <div class="sec-head r">
+    <h2 class="sec-title">
+      <span class="en">Selected <span class="accent">Work</span></span>
+      <span class="fr">Projets <span class="accent">choisis</span></span>
+    </h2>
+    <span class="sec-n">
+      <span class="en">(04) Projects</span>
+      <span class="fr">(04) Projets</span>
+    </span>
+  </div>
+
+  <div class="wg">
+
+    <div class="wi r">
+      <div class="wi-vis">
+        <svg width="100%" viewBox="0 0 900 506" xmlns="http://www.w3.org/2000/svg">
+          <rect width="900" height="506" fill="#E5E0D8"/>
+          <rect width="420" height="506" fill="#BF4E1E" opacity=".07"/>
+          <text x="64" y="256" font-family="sans-serif" font-weight="800" font-size="148" fill="#161412" opacity=".82" letter-spacing="-6">OURA</text>
+          <text x="64" y="336" font-family="sans-serif" font-weight="300" font-size="32" fill="#BF4E1E" letter-spacing="12">STUDIO</text>
+          <rect x="64" y="356" width="320" height="1" fill="#BF4E1E" opacity=".4"/>
+          <circle cx="800" cy="420" r="68" fill="none" stroke="#BF4E1E" stroke-width="1.5"/>
+          <circle cx="800" cy="420" r="44" fill="none" stroke="#BF4E1E" stroke-width=".7" opacity=".4"/>
+          <text x="64" y="470" font-family="monospace" font-size="10" fill="#9B9590" letter-spacing="3">BRAND IDENTITY / 2024</text>
+        </svg>
+      </div>
+      <div class="wi-info">
+        <div>
+          <div class="wi-name">Rooted in History</div>
+          <div class="wi-cat"><span class="en">Cultural Project</span><span class="fr">Projet Culturel</span></div>
+        </div>
+        <span class="wi-arr">→</span>
+      </div>
+    </div>
+
+    <div class="wi r d1">
+      <div class="wi-vis">
+        <svg width="100%" viewBox="0 0 500 667" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="667" fill="#161412"/>
+          <rect width="500" height="240" fill="#BF4E1E" opacity=".12"/>
+          <text x="48" y="168" font-family="sans-serif" font-weight="800" font-size="92" fill="#F4F1EC" opacity=".9" letter-spacing="-4">PULSE</text>
+          <rect x="48" y="190" width="240" height="1.5" fill="#BF4E1E"/>
+          <text x="48" y="350" font-family="sans-serif" font-weight="300" font-size="52" fill="#F4F1EC" opacity=".5">Web</text>
+          <text x="48" y="420" font-family="sans-serif" font-weight="800" font-size="52" fill="#F4F1EC" opacity=".9">Design</text>
+          <line x1="48" y1="620" x2="240" y2="620" stroke="#BF4E1E" stroke-width="1" opacity=".5"/>
+          <text x="48" y="644" font-family="monospace" font-size="9" fill="#9B9590" letter-spacing="3">2023</text>
+        </svg>
+      </div>
+      <div class="wi-info">
+        <div>
+          <div class="wi-name">Kinnect</div>
+          <div class="wi-cat"><span class="en">Printed and Web Design </span><span class="fr">Imprimé et Web Design</span></div>
+        </div>
+        <span class="wi-arr">→</span>
+      </div>
+    </div>
+
+    <div class="wi r d1">
+      <div class="wi-vis">
+        <svg width="100%" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="500" fill="#EDEAE4"/>
+          <rect x="60" y="60" width="380" height="380" fill="none" stroke="#161412" stroke-width="1"/>
+          <line x1="60" y1="250" x2="440" y2="250" stroke="#BF4E1E" stroke-width=".7" opacity=".3"/>
+          <line x1="250" y1="60" x2="250" y2="440" stroke="#BF4E1E" stroke-width=".7" opacity=".3"/>
+          <text x="90" y="220" font-family="sans-serif" font-weight="800" font-size="72" fill="#161412" letter-spacing="-3">TERRA</text>
+          <text x="90" y="320" font-family="sans-serif" font-weight="300" font-size="44" fill="#BF4E1E" letter-spacing="8">CO.</text>
+          <rect x="340" y="340" width="60" height="60" fill="#BF4E1E" opacity=".15"/>
+        </svg>
+      </div>
+      <div class="wi-info">
+        <div>
+          <div class="wi-name">Creativity Through</div>
+          <div class="wi-cat"><span class="en">Design Project</span><span class="fr">Projet Design</span></div>
+        </div>
+        <span class="wi-arr">→</span>
+      </div>
+    </div>
+
+    <div class="wi r d2">
+      <div class="wi-vis">
+        <svg width="100%" viewBox="0 0 900 506" xmlns="http://www.w3.org/2000/svg">
+          <rect width="900" height="506" fill="#BF4E1E" opacity=".06"/>
+          <rect width="900" height="506" fill="none" stroke="#BF4E1E" stroke-width=".8" opacity=".5"/>
+          <rect x="60" y="56" width="240" height="240" fill="#E5E0D8"/>
+          <rect x="312" y="56" width="240" height="240" fill="#161412" opacity=".85"/>
+          <rect x="564" y="56" width="276" height="240" fill="#BF4E1E" opacity=".55"/>
+          <rect x="60" y="308" width="780" height="140" fill="#E5E0D8"/>
+          <text x="92" y="398" font-family="sans-serif" font-weight="300" font-size="34" fill="#161412" font-style="italic">Social Assets</text>
+          <text x="92" y="430" font-family="monospace" font-size="9" fill="#9B9590" letter-spacing="3">BRAND SYSTEM / 2024</text>
+        </svg>
+      </div>
+      <div class="wi-info">
+        <div>
+          <div class="wi-name">Card Game </div>
+          <div class="wi-cat"><span class="en">Community project</span><span class="fr">Projet Communautaire</span></div>
+        </div>
+        <span class="wi-arr">→</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="sec-head r">
+    <h2 class="sec-title">
+      Services
+    </h2>
+  </div>
+
+  <div class="svc-layout">
+    <div class="svc-left r">
+      <p class="svc-lead">
+        <span class="en">
+          End-to-end brand building,<br>
+          <span class="accent">done right.</span>
+        </span>
+        <span class="fr">
+          Construction de marque<br>complète, <span class="accent">bien faite.</span>
+        </span>
+      </p>
+      <p class="svc-sub">
+        <span class="en">Every project is different — every quote is custom. No fixed packages that don't quite fit. Just a fair price for exactly what your project needs.</span>
+        <span class="fr">Chaque projet est unique. Pas de forfait tout fait. Juste un prix juste pour exactement ce dont vous avez besoin.</span>
+      </p>
+    </div>
+
+    <ul class="svc-list">
+      <li class="si r">
+        <span class="si-n">01</span>
+        <div>
+          <div class="si-name"><span class="en">Logo Design</span><span class="fr">Création de logo</span></div>
+          <p class="si-desc">
+            <span class="en">A unique mark that captures who you are and makes you recognisable from the very first glance. Built to last, not to trend.</span>
+            <span class="fr">Un signe distinctif qui vous rend reconnaissable au premier regard. Conçu pour durer, pas pour suivre les modes.</span>
+          </p>
+        </div>
+      </li>
+      <li class="si r d1">
+        <span class="si-n">02</span>
+        <div>
+          <div class="si-name"><span class="en">Web Design</span><span class="fr">Design web</span></div>
+          <p class="si-desc">
+            <span class="en">A clean, functional digital home that works for your business around the clock. Designed to convert, built to feel like you.</span>
+            <span class="fr">Un espace digital propre qui travaille pour vous 24h/24. Conçu pour convertir, construit à votre image.</span>
+          </p>
+        </div>
+      </li>
+      <li class="si r d2">
+        <span class="si-n">03</span>
+        <div>
+          <div class="si-name"><span class="en">Social Media Assets</span><span class="fr">Assets réseaux sociaux</span></div>
+          <p class="si-desc">
+            <span class="en">Consistent visuals across all your platforms. Templates you can actually use — without needing a designer every time.</span>
+            <span class="fr">Des visuels cohérents sur toutes vos plateformes. Des templates vraiment utilisables, sans designer à chaque fois.</span>
+          </p>
+        </div>
+      </li>
+      <li class="si r d3">
+        <span class="si-n">04</span>
+        <div>
+          <div class="si-name"><span class="en">Brand Guidelines</span><span class="fr">Charte graphique</span></div>
+          <p class="si-desc">
+            <span class="en">A clear reference document so your brand always looks right, whoever is using it. Your identity stays consistent, always.</span>
+            <span class="fr">Un document de référence clair pour que votre marque reste cohérente, peu importe qui l'utilise.</span>
+          </p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div>
+    <h2 class="contact-h r">
+      <span class="en">Ready<br>when<br>you <span class="accent">are.</span></span>
+      <span class="fr">Prête<br>quand<br>vous <span class="accent">l'êtes.</span></span>
+    </h2>
+
+    <div class="contact-grid r d1">
+      <p class="contact-lead">
+        <span class="en">Every great brand starts with a conversation. Tell us about your project — we'll tell you what's possible. Discovery call, no commitment.</span>
+        <span class="fr">Chaque grande marque commence par une conversation. Parlez-nous de votre projet — on vous dit ce qui est possible. Appel découverte, sans engagement.</span>
+      </p>
+
+      <div class="contact-rows">
+        <div class="c-row">
+          <label>Email</label>
+          <a href="mailto:constanced.design@gmail.com">constanced.design@gmail.com</a>
+        </div>
+        <div class="c-row">
+          <label>Website</label>
+          <a href="https://constancedugauguez.com" target="_blank">constancedugauguez.com</a>
+        </div>
+        <div class="c-row">
+          <label>Instagram</label>
+          <a href="https://www.instagram.com/virguledesign.studio/">@virguledesign.studio</a>
+        </div>
+        <div class="c-row">
+          <label><span class="en">Based in</span><span class="fr">Basé à</span></label>
+          <span>Montréal, CA and New York City</span>
+        </div>
+        <div class="c-row">
+          <label><span class="en">Next step</span><span class="fr">Prochaine étape</span></label>
+          <a href="mailto:constanced.design@gmail.com">
+            <span class="en">Book a discovery call →</span>
+            <span class="fr">Réserver un appel →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-close">VIRGULE,</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Virgule Design Studio</p>
+  <p class="f-avail">
+    <span class="f-dot"></span>
+    <span class="en">Available for new projects</span>
+    <span class="fr">Disponible pour de nouveaux projets</span>
+  </p>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .wi, .si').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+// Language
+function setLang(l) {
+  document.body.classList.toggle('fr', l === 'fr');
+  document.getElementById('en-btn').classList.toggle('on', l === 'en');
+  document.getElementById('fr-btn').classList.toggle('on', l === 'fr');
+  document.documentElement.lang = l;
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+// Hero load
+['.hero-tag','.hero-h','.hero-strip'].forEach((sel, i) => {
+  const el = document.querySelector(sel);
+  if (!el) return;
+  el.style.cssText += 'opacity:0;transform:translateY(20px);';
+  setTimeout(() => {
+    el.style.transition = 'opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)';
+    el.style.opacity = '1'; el.style.transform = 'none';
+  }, 180 + i * 140);
+});
+</script>
+</body>
+</html>
